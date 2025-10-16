@@ -1,10 +1,17 @@
 <resources>
     <string name="app_name">ToroloquendoGym</string>
     <string name="log_in">Log In</string>
+    <string name="log_inmayus">LOG IN</string>
+    <string name="log_sub">_____________________</string>
     <string name="Username">Username</string>
+    <string name="Name">Name</string>
+    <string name="Lastname">Last name</string>
+    <string name="Email">Email</string>
     <string name="Password">Password</string>
+    <string name="BirthDate">Birth Date</string>
     <string name="Register">Register</string>
     <string name="TorolocoImage">Toroloco Image</string>
     <string name="RememberMe">Remember Me</string>
+    <string name="Acept">Acept</string>
 
 </resources>
