@@ -4,5 +4,7 @@
     <string name="Username">Username</string>
     <string name="Password">Password</string>
     <string name="Register">Register</string>
+    <string name="TorolocoImage">Toroloco Image</string>
+    <string name="RememberMe">Remember Me</string>
 
 </resources>

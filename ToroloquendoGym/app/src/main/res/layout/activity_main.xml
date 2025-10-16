@@ -5,91 +5,106 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
+    android:background="@color/black"
     tools:context=".MainActivity">
 
+
+    <ImageView
+        android:id="@+id/ivImgBack"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/TorolocoImage"
+        android:src="@drawable/logo"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"></ImageView>
+
     <androidx.cardview.widget.CardView
-        android:id="@+id/cvFemale"
-        android:layout_width="300dp"
-        android:layout_height="300dp"
-        android:layout_margin="20dp"
-        android:layout_marginEnd="16dp"
-        app:cardCornerRadius="16dp"
+        android:id="@+id/cvLogIn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/transparente"
+
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
+            android:id="@+id/llLogIn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="70dp"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/log_in"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                android:textSize="20sp" />
+            android:gravity="center"
+            android:orientation="vertical">
 
             <com.google.android.material.textfield.TextInputLayout
-
                 android:id="@+id/tfUserLayout"
-                app:boxBackgroundColor="@android:color/transparent"
-                app:boxStrokeColor="@android:color/transparent"
-                app:boxBackgroundMode="filled"
                 android:layout_width="187dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/Username"
-                android:layout_marginTop="20dp">
+                android:layout_marginTop="20dp"
+                android:hint="@string/Username">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/tfUserInput"
                     android:layout_width="match_parent"
-                    android:layout_height="30dp"
+                    android:layout_height="50dp"
+                    android:background="@color/white"
                     android:gravity="center" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
-                android:layout_marginTop="10dp"
                 android:id="@+id/tfPassLayout"
-                app:boxBackgroundColor="@android:color/transparent"
-                app:boxStrokeColor="@android:color/transparent"
-                app:boxBackgroundMode="filled"
                 android:layout_width="187dp"
                 android:layout_height="wrap_content"
                 android:hint="@string/Password">
 
                 <com.google.android.material.textfield.TextInputEditText
-
                     android:id="@+id/tfPassInput"
                     android:layout_width="match_parent"
-                    android:layout_height="30dp"
+                    android:layout_height="50dp"
+                    android:background="@color/white"
                     android:gravity="center" />
             </com.google.android.material.textfield.TextInputLayout>
+
+
+            <CheckBox
+                android:layout_width="139dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="@color/white"
+                android:buttonTint="@color/black"
+                android:text="@string/RememberMe"
+                android:textColor="@color/black">
+
+            </CheckBox>
+
+
             <LinearLayout
+                android:id="@+id/llButtons"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="10dp">
+
                 <Button
+                    android:id="@+id/btnLogIn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/log_in">
-                </Button>
+                    android:layout_marginRight="12dp"
+                    android:backgroundTint="@color/Verde"
+                    android:text="@string/log_in"
+                    android:textColor="@color/Naranja"
+                    android:textSize="12dp"></Button>
+
                 <Button
+                    android:id="@+id/btnRegister"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/Register">
-                </Button>
+                    android:backgroundTint="@color/Verde"
+                    android:text="@string/Register"
+                    android:textColor="@color/Naranja"
+                    android:textSize="12dp"></Button>
             </LinearLayout>
-
-
-
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
