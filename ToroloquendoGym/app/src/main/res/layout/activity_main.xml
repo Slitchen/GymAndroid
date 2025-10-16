@@ -19,13 +19,14 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="70dp"
             android:orientation="vertical"
-            android:gravity="center"
-            >
+            android:gravity="center">
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -35,22 +36,27 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 android:textSize="20sp" />
+
             <com.google.android.material.textfield.TextInputLayout
+
                 android:id="@+id/tfUserLayout"
                 app:boxBackgroundColor="@android:color/transparent"
                 app:boxStrokeColor="@android:color/transparent"
                 app:boxBackgroundMode="filled"
                 android:layout_width="187dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/Username">
+                android:hint="@string/Username"
+                android:layout_marginTop="20dp">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/tfUserInput"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
                     android:gravity="center" />
             </com.google.android.material.textfield.TextInputLayout>
+
             <com.google.android.material.textfield.TextInputLayout
+                android:layout_marginTop="10dp"
                 android:id="@+id/tfPassLayout"
                 app:boxBackgroundColor="@android:color/transparent"
                 app:boxStrokeColor="@android:color/transparent"
@@ -60,18 +66,32 @@
                 android:hint="@string/Password">
 
                 <com.google.android.material.textfield.TextInputEditText
+
                     android:id="@+id/tfPassInput"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
                     android:gravity="center" />
             </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp">
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/log_in">
+                </Button>
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/Register">
+                </Button>
+            </LinearLayout>
+
 
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>
-
-
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
