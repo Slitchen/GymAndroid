@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ToroloquendoGym">
         <activity
+            android:name=".itemHistorial"
+            android:exported="false" />
+        <activity
+            android:name=".WorkoutActivity"
+            android:exported="false" />
+        <activity
             android:name=".RegisterActivity"
             android:exported="false" />
         <activity

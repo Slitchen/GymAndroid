@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">ToroloquendoGym</string>
-    <string name="log_in">Log In</string>
+    <string name="log_in"><u>Log In</u></string>
+    <string name="log_inButton">Log In</string>
     <string name="log_inmayus">LOG IN</string>
     <string name="log_sub">_____________________</string>
     <string name="Username">Username</string>
@@ -9,9 +10,17 @@
     <string name="Email">Email</string>
     <string name="Password">Password</string>
     <string name="BirthDate">Birth Date</string>
+    <string name="RegisterDont">Don`t have an account? </string>
     <string name="Register">Register</string>
+    <string name="SingUp"><u>Sign Up</u></string>
     <string name="TorolocoImage">Toroloco Image</string>
     <string name="RememberMe">Remember Me</string>
     <string name="Acept">Acept</string>
+    <string name="Historial">Historial</string>
+    <string name="WorkOut">WorkOut</string>
+    <string name="Admin">Admin</string>
+    <string name="Trainer">Trainer</string>
+    <string name="User">User</string>
+    <string name="introduceNombre">¡Email-a edo pasahitza ipini behar duzu!</string>
 
 </resources>

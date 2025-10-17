@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/registerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/black"
@@ -17,13 +17,13 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"></ImageView>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/cvLogIn"
-        android:layout_width="wrap_content"
+        android:id="@+id/cvRegister"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#5AAAAAAA"
+        android:backgroundTint="@color/NegroTransparente"
         app:cardCornerRadius="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -31,15 +31,15 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:id="@+id/llLogIn"
+            android:id="@+id/llRegister"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_gravity="center"
             android:gravity="center"
-            android:orientation="vertical"
-            android:padding="30dp">
+            android:orientation="vertical">
 
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/Register"
@@ -48,110 +48,129 @@
                 android:textStyle="bold">
 
             </TextView>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tfNameLayout"
-                android:layout_width="187dp"
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="300dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:hint="@string/Name">
+                android:background="@drawable/borderradius"
+                android:gravity="start"
+                android:paddingStart="16dp"
+                android:textColorHint="@color/black"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:hint="@string/Name"
+                android:layout_marginTop="12dp">
+            </EditText>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tfNameInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:background="@color/white"
-                    android:gravity="center" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tfLastNameLayout"
-                android:layout_width="187dp"
+            <EditText
+                android:id="@+id/etLastname"
+                android:layout_width="300dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/Lastname">
+                android:background="@drawable/borderradius"
+                android:gravity="start"
+                android:paddingStart="16dp"
+                android:textColorHint="@color/black"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:hint="@string/Lastname"
+                android:layout_marginTop="12dp">
+            </EditText>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tfLastnameInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:background="@color/white"
-                    android:gravity="center" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tfEmailLayout"
-                android:layout_width="187dp"
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="300dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/Email">
+                android:background="@drawable/borderradius"
+                android:gravity="start"
+                android:paddingStart="16dp"
+                android:textColorHint="@color/black"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:hint="@string/Email"
+                android:layout_marginTop="12dp">
+            </EditText>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tfEmailInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:background="@color/white"
-                    android:gravity="center" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tfUsernameLayout"
-                android:layout_width="187dp"
+            <EditText
+                android:id="@+id/etUser"
+                android:layout_width="300dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/Username">
+                android:background="@drawable/borderradius"
+                android:gravity="start"
+                android:paddingStart="16dp"
+                android:textColorHint="@color/black"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:hint="@string/Username"
+                android:layout_marginTop="12dp">
+            </EditText>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tfUsernameInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:background="@color/white"
-                    android:gravity="center" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tfBirthLayout"
-                android:layout_width="187dp"
+            <EditText
+                android:id="@+id/etPassWord"
+                android:layout_width="300dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/BirthDate">
+                android:background="@drawable/borderradius"
+                android:gravity="start"
+                android:paddingStart="16dp"
+                android:textColorHint="@color/black"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:hint="@string/Password"
+                android:layout_marginTop="12dp">
+            </EditText>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tfBirthInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:background="@color/white"
-                    android:gravity="center" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tfPassLayout"
-                android:layout_width="187dp"
+            <EditText
+                android:id="@+id/etBithDate"
+                android:layout_width="300dp"
                 android:layout_height="wrap_content"
-                android:hint="@string/Password">
+                android:background="@drawable/borderradius"
+                android:gravity="start"
+                android:paddingStart="16dp"
+                android:textColorHint="@color/black"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:hint="@string/BirthDate"
+                android:layout_marginTop="12dp">
+            </EditText>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/tfPassInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:background="@color/white"
-                    android:gravity="center" />
-            </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout
+                android:layout_marginTop="5dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+                <CheckBox
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/User"
+                    android:textColor="@color/white"
+                    android:buttonTint="@color/white">
+                </CheckBox>
+                <CheckBox
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/Trainer"
+                    android:textColor="@color/white"
+                    android:buttonTint="@color/white">
+                </CheckBox>
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnAcept"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="@color/Verde"
+
+                android:backgroundTint="@color/BlancoTransparente"
                 android:text="@string/Acept"
-                android:textColor="@color/Naranja"
-                android:textSize="12dp"></Button>
+                android:textColor="@color/black"
+                android:textSize="12dp"/>
 
             <TextView
-                android:layout_width="match_parent"
+                android:id="@+id/tvLogIn"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
                 android:text="@string/log_in"
                 android:textColor="@color/white">
-
             </TextView>
 
         </LinearLayout>

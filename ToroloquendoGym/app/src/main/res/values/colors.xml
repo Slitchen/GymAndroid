@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="transparente">#5AAAAAAA</color>
+    <color name="transparente">#00FFFFFF</color>
+    <color name="NoTantransparente">#4AAAAAAA</color>
+    <color name="NegroTransparente">#99000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="Naranja">#EDA532</color>
     <color name="Verde">#13AD2E</color>
+    <color name="BlancoTransparente">#99FFFFFF</color>
 </resources>
