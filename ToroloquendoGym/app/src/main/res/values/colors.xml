@@ -8,4 +8,5 @@
     <color name="Naranja">#EDA532</color>
     <color name="Verde">#13AD2E</color>
     <color name="BlancoTransparente">#99FFFFFF</color>
+    <color name="grisOscuro">#595959</color>
 </resources>

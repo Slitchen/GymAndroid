@@ -22,5 +22,10 @@
     <string name="Trainer">Trainer</string>
     <string name="User">User</string>
     <string name="introduceNombre">¡Email-a edo pasahitza ipini behar duzu!</string>
+    <string name="LogInFailure">¡Email-a edo pasahitza txarto daude!</string>
+    <string name="RegisterFailure">¡Email-a txarto dago!</string>
+    <string name="RegisterFailure2">¡Ezin duzu ezer hutsik utzi!</string>
+    <string name="RegisterFailure3">¡Pasahitzak ezin du izan 6 digitu baino gutxiago!</string>
+
 
 </resources>

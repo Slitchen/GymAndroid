@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/black"
-    tools:context=".RegisterActivity">
+    tools:context=".Vista.RegisterActivity">
 
     <ImageView
         android:id="@+id/ivImgBack"
@@ -132,6 +132,17 @@
                 android:layout_marginTop="12dp">
             </EditText>
 
+            <TextView
+                android:gravity="center"
+                android:layout_marginTop="10dp"
+                android:id="@+id/tvErrorLogin"
+                android:layout_width="300dp"
+                android:layout_height="wrap_content"
+                android:textColor="@android:color/holo_red_dark"
+                android:textStyle="bold"
+                android:visibility="gone"
+                android:textSize="14sp"/>
+
             <LinearLayout
                 android:layout_marginTop="5dp"
                 android:layout_width="wrap_content"
@@ -157,7 +168,6 @@
                 android:id="@+id/btnAcept"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-
                 android:backgroundTint="@color/BlancoTransparente"
                 android:text="@string/Acept"
                 android:textColor="@color/black"

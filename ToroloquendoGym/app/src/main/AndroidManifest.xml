@@ -12,19 +12,19 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ToroloquendoGym">
         <activity
-            android:name=".itemHistorial"
+            android:name=".Vista.itemHistorial"
             android:exported="false" />
         <activity
-            android:name=".WorkoutActivity"
+            android:name=".Vista.WorkoutActivity"
             android:exported="false" />
         <activity
-            android:name=".RegisterActivity"
+            android:name=".Vista.RegisterActivity"
             android:exported="false" />
         <activity
             android:name=".LogInActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".Vista.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
