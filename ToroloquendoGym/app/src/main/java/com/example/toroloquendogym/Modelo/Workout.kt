@@ -1,0 +1,20 @@
+package com.example.toroloquendogym.Modelo
+
+import java.util.Date
+
+enum class Level {
+    Hasiberria,
+    Tarteko,
+    Aurreratua
+}
+
+data class Workout(
+    val id: String,
+    val nombre: String,
+    val level: Level,
+    val denbora_tot: Double,
+    val tiempo_pre: Double,
+    val data: Date,
+    val ejercicio_comple: String,
+    val ariketak: List<Work>
+)

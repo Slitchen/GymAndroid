@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "327782745291",
+    "project_id": "toroloquendogym",
+    "storage_bucket": "toroloquendogym.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327782745291:android:db01a049e08a93ae11874e",
+        "android_client_info": {
+          "package_name": "com.example.toroloquendogym"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "327782745291-cndttpe9039vrp15si33m7h3unbitnac.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXQG8OAm4vdlrLpwh-tdV7qQ1s-xy7hv8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "327782745291-cndttpe9039vrp15si33m7h3unbitnac.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
