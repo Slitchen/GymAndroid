@@ -2,15 +2,24 @@ package com.example.toroloquendogym.Vista
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import android.widget.RadioButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.toroloquendogym.Modelo.FirebaseSingleton
+import com.example.toroloquendogym.Modelo.Dao.registerDao
+import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton
+import com.example.toroloquendogym.Modelo.Pojos.Kontroladorea
+import com.example.toroloquendogym.Modelo.Pojos.User
+import com.example.toroloquendogym.Modelo.Pojos.Usertype
 import com.example.toroloquendogym.R
 import com.example.toroloquendogym.databinding.ActivityRegisterBinding
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
@@ -39,8 +48,51 @@ class RegisterActivity : AppCompatActivity() {
             val auth = FirebaseSingleton.auth
             if (binding.etEmail.text.isNotEmpty() && binding.etPassWord.text.isNotEmpty() && binding.etName.text.isNotEmpty() && binding.etUser.text.isNotEmpty() && binding.etLastname.text.isNotEmpty() && binding.etBithDate.text.isNotEmpty()){
                 auth.createUserWithEmailAndPassword(binding.etEmail.text.toString(), binding.etPassWord.text.toString())
-                    .addOnSuccessListener {val intent = Intent(this, MainActivity::class.java)
-                        startActivity(intent) }
+                    .addOnSuccessListener {
+
+                        val izena =  binding.etName.text.toString()
+                        val abizena = binding.etLastname.text.toString()
+                        val email = binding.etEmail.text.toString()
+                        val user = binding.etUser.text.toString()
+                        val pasahitza = binding.etPassWord.text.toString()
+
+                        val jaiotEgunaStr = binding.etBithDate.text.toString()
+                        val formato = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+
+                        val jaiotEguna: Date? = try {
+                            formato.parse(jaiotEgunaStr)
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                            null
+                        }
+
+                        var userType: Usertype
+                        val selectedId = binding.rgUserType.checkedRadioButtonId
+                        val selectedRadioButton: RadioButton = binding.rgUserType.findViewById(selectedId)
+                        val idCategoria: Int = when(selectedRadioButton.text){
+                            getString(R.string.User) -> 1
+                            getString(R.string.Trainer) -> 2
+                            else -> 1
+                        }
+                        if(idCategoria == 1){
+                            userType = Usertype.User
+                        }else{
+                            userType = Usertype.Trainer
+                        }
+
+                        val userBerria = User("null", izena, abizena, user, email, pasahitza, jaiotEguna, userType, null)
+                        val kontroladorea = Kontroladorea(users = mutableListOf(userBerria))
+
+                        Log.i("Usertype", userBerria.toString())
+                        Log.i("Kontroladorea", kontroladorea.toString())
+
+                        registerDao().insertarUser(userBerria)
+
+
+                        val intent = Intent(this, MainActivity::class.java)
+                        startActivity(intent)
+
+                    }
                     .addOnFailureListener {
                         if(binding.etPassWord.text.length < 6) {
                             binding.tvErrorLogin.text = getString(R.string.RegisterFailure3)

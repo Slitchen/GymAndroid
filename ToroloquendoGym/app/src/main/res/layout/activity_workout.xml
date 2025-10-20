@@ -24,6 +24,7 @@
         tools:context=".todoapp.TodoActivity">
 
         <TextView
+            android:id="@+id/tvUserType"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="360dp"

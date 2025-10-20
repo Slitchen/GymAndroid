@@ -2,14 +2,13 @@ package com.example.toroloquendogym.Vista
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.toroloquendogym.Modelo.FirebaseSingleton
+import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton
 import com.example.toroloquendogym.R
 import com.example.toroloquendogym.databinding.ActivityMainBinding
 
@@ -41,6 +40,7 @@ class MainActivity : AppCompatActivity() {
             if (binding.etEmail.text.isNotEmpty() && binding.etPassword.text.isNotEmpty()){
                 auth.signInWithEmailAndPassword(binding.etEmail.text.toString(), binding.etPassword.text.toString())
                     .addOnSuccessListener {
+                        //pasar por parametro el usertype del usuario!!
                         val intent = Intent(this, WorkoutActivity::class.java)
                         startActivity(intent)
                     }

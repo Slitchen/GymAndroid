@@ -1,4 +1,4 @@
-package com.example.toroloquendogym.Modelo
+package com.example.toroloquendogym.Modelo.Pojos
 
 data class Work(
     val nombre: String,

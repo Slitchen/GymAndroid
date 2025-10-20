@@ -1,9 +1,8 @@
-package com.example.toroloquendogym.Modelo
+package com.example.toroloquendogym.Modelo.Pojos
 
 import java.util.Date
 
 enum class Usertype  {
-    Administrator,
     Trainer,
     User
 }
@@ -15,7 +14,7 @@ data class User(
     val userName: String,
     val email: String,
     val password: String,
-    val birthDate: Date,
+    val birthDate: Date?,
     val userType: Usertype,
-    val workouts: List<Workout> = emptyList()
+    val workouts: MutableList<Workout>?
 )

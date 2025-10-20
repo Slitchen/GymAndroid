@@ -1,4 +1,4 @@
-package com.example.toroloquendogym.Modelo
+package com.example.toroloquendogym.Modelo.Pojos
 
 import java.util.Date
 
@@ -16,5 +16,5 @@ data class Workout(
     val tiempo_pre: Double,
     val data: Date,
     val ejercicio_comple: String,
-    val ariketak: List<Work>
+    val ariketak: MutableList<Work>
 )

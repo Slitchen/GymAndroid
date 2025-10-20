@@ -1,4 +1,4 @@
-package com.example.toroloquendogym.Modelo
+package com.example.toroloquendogym.Modelo.Pojos
 
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth

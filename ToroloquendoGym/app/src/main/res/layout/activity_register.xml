@@ -143,26 +143,32 @@
                 android:visibility="gone"
                 android:textSize="14sp"/>
 
-            <LinearLayout
-                android:layout_marginTop="5dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center">
-                <CheckBox
+
+
+                <RadioGroup
+                    android:id="@+id/rgUserType"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/User"
-                    android:textColor="@color/white"
-                    android:buttonTint="@color/white">
-                </CheckBox>
-                <CheckBox
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/Trainer"
-                    android:textColor="@color/white"
-                    android:buttonTint="@color/white">
-                </CheckBox>
-            </LinearLayout>
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <RadioButton
+                        android:id="@+id/rbUser"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/User"
+                        android:textColor="@color/white"
+                        android:buttonTint="@color/white"/>
+
+                    <RadioButton
+                        android:id="@+id/rbTrainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/Trainer"
+                        android:textColor="@color/white"
+                        android:buttonTint="@color/white"/>
+                </RadioGroup>
+
 
             <Button
                 android:id="@+id/btnAcept"

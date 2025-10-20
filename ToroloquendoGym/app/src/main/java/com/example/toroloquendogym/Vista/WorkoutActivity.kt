@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.toroloquendogym.R
 import com.example.toroloquendogym.databinding.ActivityWorkoutBinding
 
+//poner esto cuando la base de datos esté guardando los usuario (val userType: Usertype)
 class WorkoutActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityWorkoutBinding
