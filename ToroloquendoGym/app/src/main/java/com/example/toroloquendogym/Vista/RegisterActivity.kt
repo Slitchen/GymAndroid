@@ -75,9 +75,9 @@ class RegisterActivity : AppCompatActivity() {
                             else -> 1
                         }
                         if(idCategoria == 1){
-                            userType = Usertype.User
+                            userType = Usertype.user
                         }else{
-                            userType = Usertype.Trainer
+                            userType = Usertype.trainer
                         }
 
                         val userBerria = User("null", izena, abizena, user, email, pasahitza, jaiotEguna, userType, null)

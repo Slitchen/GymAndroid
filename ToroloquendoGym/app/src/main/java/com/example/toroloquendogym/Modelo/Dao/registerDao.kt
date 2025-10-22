@@ -33,10 +33,10 @@ class registerDao {
         db.collection("users")
             .add(userParaGuardar)
             .addOnSuccessListener { usersDocRef ->
-                Log.i("UsersBD", "users $usersDocRef insertado")
+                Log.i("UserInsertBD", "users $usersDocRef insertado")
             }
             .addOnFailureListener { e ->
-                Log.i("UserBD","Error: $e")
+                Log.i("UserInsertBD","Error: $e")
             }
     }
 }

@@ -3,8 +3,8 @@ package com.example.toroloquendogym.Modelo.Pojos
 import java.util.Date
 
 enum class Usertype  {
-    Trainer,
-    User
+    trainer,
+    user
 }
 
 data class User(

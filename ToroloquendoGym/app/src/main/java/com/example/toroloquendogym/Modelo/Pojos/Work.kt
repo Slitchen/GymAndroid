@@ -1,6 +1,7 @@
 package com.example.toroloquendogym.Modelo.Pojos
 
 data class Work(
+    val id: String,
     val nombre: String,
     val tiempo: Double,
     val url: String,

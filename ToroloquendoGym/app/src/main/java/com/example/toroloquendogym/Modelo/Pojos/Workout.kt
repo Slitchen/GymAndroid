@@ -3,9 +3,9 @@ package com.example.toroloquendogym.Modelo.Pojos
 import java.util.Date
 
 enum class Level {
-    Hasiberria,
-    Tarteko,
-    Aurreratua
+    hasiberria,
+    tarteko,
+    aurreratua
 }
 
 data class Workout(

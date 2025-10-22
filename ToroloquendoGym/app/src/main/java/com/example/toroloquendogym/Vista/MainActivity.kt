@@ -2,15 +2,20 @@ package com.example.toroloquendogym.Vista
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.toroloquendogym.Modelo.Dao.MainDao
 import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton
 import com.example.toroloquendogym.R
 import com.example.toroloquendogym.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
+import kotlin.math.log
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -42,6 +47,10 @@ class MainActivity : AppCompatActivity() {
                     .addOnSuccessListener {
                         //pasar por parametro el usertype del usuario!!
                         val intent = Intent(this, WorkoutActivity::class.java)
+                        lifecycleScope.launch {
+                            val users = MainDao().findWhere(binding.etEmail.text.toString())
+                            Log.i("UserExtraido", users.toString())
+                        }
                         startActivity(intent)
                     }
                     .addOnFailureListener {
