@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.toroloquendogym.Modelo.Dao.registerDao
+import com.example.toroloquendogym.Modelo.Dao.UserDao
 import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton
 import com.example.toroloquendogym.Modelo.Pojos.Kontroladorea
 import com.example.toroloquendogym.Modelo.Pojos.User
@@ -86,7 +86,7 @@ class RegisterActivity : AppCompatActivity() {
                         Log.i("Usertype", userBerria.toString())
                         Log.i("Kontroladorea", kontroladorea.toString())
 
-                        registerDao().insertarUser(userBerria)
+                        UserDao().registerUser(userBerria)
 
 
                         val intent = Intent(this, MainActivity::class.java)

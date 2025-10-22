@@ -1,17 +1,18 @@
 package com.example.toroloquendogym.Modelo.Dao
 
+import android.util.Log
 import com.example.toroloquendogym.Modelo.Pojos.*
 import com.example.toroloquendogym.databinding.ActivityMainBinding
+import com.example.toroloquendogym.databinding.ActivityRegisterBinding
 import kotlinx.coroutines.tasks.await
 import java.util.Date
 
-class MainDao {
+class UserDao {
 
-    private lateinit var binding: ActivityMainBinding
+    var db = FirebaseSingleton.db
 
     // Devuelve todos los usuarios
     suspend fun findAll(): List<User> {
-        val db = FirebaseSingleton.db
         val listaUsers = mutableListOf<User>()
 
         try {
@@ -28,13 +29,12 @@ class MainDao {
     }
 
     // Devuelve los usuarios filtrando por email
-    suspend fun findWhere(email: String): List<User> {
-        val db = FirebaseSingleton.db
+    suspend fun findWhere(filtro: String, campo: String): List<User> {
         val listaUsers = mutableListOf<User>()
 
         try {
             val userSnapshot = db.collection("users")
-                .whereEqualTo("email", email)
+                .whereEqualTo(campo, filtro)
                 .get()
                 .await()
 
@@ -48,7 +48,8 @@ class MainDao {
         return listaUsers
     }
 
-    // Función auxiliar para convertir un DocumentSnapshot en User
+
+    //Funcion para que se pueda reciclar la obtención de datos
     private suspend fun parseUser(userId: String, userDoc: com.google.firebase.firestore.DocumentSnapshot): User {
         val name = userDoc.getString("name") ?: ""
         val lastName = userDoc.getString("lastname") ?: ""
@@ -62,7 +63,6 @@ class MainDao {
             runCatching { Usertype.valueOf(userTypeString.lowercase()) }.getOrElse { Usertype.user }
 
         // Workouts
-        val db = FirebaseSingleton.db
         val workoutSnapshot = db.collection("users").document(userId).collection("workouts").get().await()
 
         val workoutList = workoutSnapshot.documents.map { workoutDoc ->
@@ -128,4 +128,28 @@ class MainDao {
             workoutList.toMutableList()
         )
     }
+
+    //Metodo para registrar el usuario en la bd
+    public fun registerUser(userBerria: User) {
+        // Creamos una copia del artista sin la lista de canciones para guardar solo los datos básicos
+        val userParaGuardar = hashMapOf(
+            "name" to userBerria.name,
+            "lastname" to userBerria.lastName,
+            "username" to userBerria.userName,
+            "email" to userBerria.email,
+            "password" to userBerria.password,
+            "birthDate" to userBerria.birthDate,
+            "userType" to userBerria.userType,
+        )
+
+        db.collection("users")
+            .add(userParaGuardar)
+            .addOnSuccessListener { usersDocRef ->
+                Log.i("UserInsertBD", "users $usersDocRef insertado")
+            }
+            .addOnFailureListener { e ->
+                Log.i("UserInsertBD","Error: $e")
+            }
+    }
+
 }
