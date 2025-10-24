@@ -1,5 +1,7 @@
 package com.example.toroloquendogym.Modelo.Pojos
 
+import android.os.Parcelable
+import kotlinx.parcelize.Parcelize
 import java.util.Date
 
 enum class Usertype  {
@@ -7,6 +9,7 @@ enum class Usertype  {
     user
 }
 
+@Parcelize
 data class User(
     val id: String,
     val name: String,
@@ -17,4 +20,4 @@ data class User(
     val birthDate: Date?,
     val userType: Usertype,
     val workouts: MutableList<Workout>?
-)
+) : Parcelable

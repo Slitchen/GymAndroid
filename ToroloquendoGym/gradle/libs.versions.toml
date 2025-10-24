@@ -13,6 +13,8 @@ constraintlayout = "2.2.1"
 fireBaseBom = "34.3.0"
 service = "4.4.3"
 crashlytics = "3.0.2"
+datastoreCore = "1.1.7"
+datastorePreferencesCore = "1.1.7"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -28,6 +30,8 @@ firebase-bom = {module= "com.google.firebase:firebase-bom", version.ref="fireBas
 firebase-crashlytics = {module = "com.google.firebase:firebase-crashlytics"}
 firebase-auth = {module = "com.google.firebase:firebase-auth" }
 firebase-firestore = {module="com.google.firebase:firebase-firestore"}
+androidx-datastore-core = { group = "androidx.datastore", name = "datastore-core", version.ref = "datastoreCore" }
+androidx-datastore-preferences-core = { group = "androidx.datastore", name = "datastore-preferences-core", version.ref = "datastorePreferencesCore" }
 
 
 

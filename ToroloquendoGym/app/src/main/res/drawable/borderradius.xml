@@ -2,7 +2,7 @@
     android:shape="rectangle">
 
     <!-- Color de fondo -->
-    <solid android:color="@color/BlancoTransparente" />
+    <solid android:color="#99949494" />
 
     <!-- Esquinas redondeadas individualmente -->
     <corners android:radius="16dp"/>

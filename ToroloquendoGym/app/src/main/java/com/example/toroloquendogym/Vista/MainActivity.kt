@@ -10,8 +10,11 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.toroloquendogym.Modelo.Dao.GeneralDao
 import com.example.toroloquendogym.Modelo.Dao.UserDao
+import com.example.toroloquendogym.Modelo.Dao.WorkoutDao
 import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton
+import com.example.toroloquendogym.Modelo.Pojos.User
 import com.example.toroloquendogym.R
 import com.example.toroloquendogym.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
@@ -22,14 +25,16 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        //setContentView(R.layout.activity_main)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        // Insets para la barra de estado y navegación
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
         initListeners()
     }
 
@@ -41,16 +46,21 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnLogIn.setOnClickListener {
             val auth = FirebaseSingleton.auth
-            if (binding.etEmail.text.isNotEmpty() && binding.etPassword.text.isNotEmpty()){
-                auth.signInWithEmailAndPassword(binding.etEmail.text.toString(), binding.etPassword.text.toString())
+            val email = binding.etEmail.text.toString()
+            val password = binding.etPassword.text.toString()
+
+            if (email.isNotEmpty() && password.isNotEmpty()) {
+                auth.signInWithEmailAndPassword(email, password)
                     .addOnSuccessListener {
                         //pasar por parametro el usertype del usuario!!
-                        val intent = Intent(this, WorkoutActivity::class.java)
                         lifecycleScope.launch {
-                            val users = UserDao().findWhere(binding.etEmail.text.toString(), "email")
-                            Log.i("UserExtraido", users.toString())
+                            val intent = Intent(this@MainActivity, WorkoutActivity::class.java)
+                            val users = UserDao().findWhere(email, "email")
+                            Log.i("UserLogged", users.toString())
+                            intent.putExtra("UserLogged", users[0])
+                            startActivity(intent)
                         }
-                        startActivity(intent)
+
                     }
                     .addOnFailureListener {
                         binding.tvErrorLogin.text = getString(R.string.LogInFailure)

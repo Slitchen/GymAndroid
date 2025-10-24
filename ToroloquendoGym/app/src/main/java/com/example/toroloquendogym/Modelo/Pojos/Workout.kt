@@ -1,5 +1,8 @@
 package com.example.toroloquendogym.Modelo.Pojos
 
+import android.R
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 import java.util.Date
 
 enum class Level {
@@ -7,14 +10,14 @@ enum class Level {
     tarteko,
     aurreratua
 }
-
+@Parcelize
 data class Workout(
     val id: String,
-    val nombre: String,
+    val izena: String,
     val level: Level,
     val denbora_tot: Double,
-    val tiempo_pre: Double,
+    val denbora_aurrekusita: Double,
     val data: Date,
-    val ejercicio_comple: String,
-    val ariketak: MutableList<Work>
-)
+    val egindako_ariketaren_portzentai: Int,
+    val ariketak: MutableList<Work>?
+) : Parcelable
