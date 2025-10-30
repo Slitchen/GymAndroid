@@ -52,12 +52,13 @@ class UserDao {
     public fun registerUser(userBerria: User) {
         // Creamos una copia del artista sin la lista de canciones para guardar solo los datos básicos
         val userParaGuardar = hashMapOf(
-            "name" to userBerria.name,
-            "lastname" to userBerria.lastName,
-            "username" to userBerria.userName,
+            "izena" to userBerria.izena,
+            "abizena" to userBerria.abizena,
+            "erabiltzailea" to userBerria.erabiltzailea,
             "email" to userBerria.email,
-            "password" to userBerria.password,
-            "birthDate" to userBerria.birthDate,
+            "password" to userBerria.pasahitza,
+            "jaioteData" to userBerria.jaioteData,
+            "erabiltzaileMaila" to userBerria.erabiltzaileMaila,
             "userType" to userBerria.userType,
         )
 

@@ -15,12 +15,13 @@ class GeneralDao {
 
     //Funcion para que se pueda reciclar la obtención de datos
     public suspend fun parseUser(userId: String, userDoc: DocumentSnapshot): User {
-        val name = userDoc.getString("name") ?: ""
-        val lastName = userDoc.getString("lastname") ?: ""
-        val userName = userDoc.getString("username") ?: ""
+        val name = userDoc.getString("izena") ?: ""
+        val lastName = userDoc.getString("abizena") ?: ""
+        val userName = userDoc.getString("erabiltzailea") ?: ""
         val email = userDoc.getString("email") ?: ""
-        val password = userDoc.getString("password") ?: ""
-        val timestamp = userDoc.get("birthDate") as? Timestamp
+        val password = userDoc.getString("pasahitza") ?: ""
+        val timestamp = userDoc.get("jaioteData") as? Timestamp
+        val erabiltzaileMaila = userDoc.getLong("erabiltzaileMaila")?.toInt() ?: 0
         val birthDate = timestamp?.toDate() ?: Date()
         val userTypeString: String = userDoc.getString("userType") ?: ""
         val userType: Usertype =
@@ -37,11 +38,11 @@ class GeneralDao {
             val level: Level =
                 runCatching { Level.valueOf(levelString.lowercase()) }.getOrElse { Level.hasiberria }
             val denbora_tot = workoutDoc.getDouble("denbora_totala") ?: 0.0
-            val denbora_aurrekusita = workoutDoc.getDouble("denbora_aurrekusita") ?: 0.0
+            val denbora_aurrekusita = workoutDoc.getDouble("denbora_aurreikusita") ?: 0.0
             val timestamp = workoutDoc.get("data") as? Timestamp
             val data = timestamp?.toDate() ?: Date()
             val egindako_ariketaren_portzentai =
-                workoutDoc.getLong("egindako_ariketaren_portzentai")?.toInt() ?: 0
+                workoutDoc.getLong("egindako_ariketaren_portzentaia")?.toInt() ?: 0
 
 
             // Works
@@ -93,6 +94,7 @@ class GeneralDao {
             password,
             birthDate,
             userType,
+            erabiltzaileMaila,
             workoutList.toMutableList()
         )
     }
@@ -103,11 +105,11 @@ class GeneralDao {
         val level: Level =
             runCatching { Level.valueOf(levelString.lowercase()) }.getOrElse { Level.hasiberria }
         val denbora_tot = workoutDoc.getDouble("denbora_totala") ?: 0.0
-        val denbora_aurrekusita = workoutDoc.getDouble("denbora_aurrekusita") ?: 0.0
+        val denbora_aurrekusita = workoutDoc.getDouble("denbora_aurreikusita") ?: 0.0
         val timestamp = workoutDoc.get("data") as? Timestamp
         val data = timestamp?.toDate() ?: Date()
         val egindako_ariketaren_portzentai =
-            workoutDoc.getLong("egindako_ariketaren_portzentai")?.toInt() ?: 0
+            workoutDoc.getLong("egindako_ariketaren_portzentaia")?.toInt() ?: 0
 
         // Work
         val workSnapshot =
@@ -149,12 +151,12 @@ class GeneralDao {
     public suspend fun igoUser(userBerria: User){
         // Creamos una copia del artista sin la lista de canciones para guardar solo los datos básicos
         val userParaGuardar = hashMapOf(
-            "name" to userBerria.name,
-            "lastname" to userBerria.lastName,
-            "username" to userBerria.userName,
+            "izena" to userBerria.izena,
+            "abizena" to userBerria.abizena,
+            "erabiltzailea" to userBerria.erabiltzailea,
             "email" to userBerria.email,
-            "password" to userBerria.password,
-            "birthDate" to userBerria.birthDate,
+            "pasahitza" to userBerria.pasahitza,
+            "jaioteData" to userBerria.jaioteData,
             "userType" to userBerria.userType,
         )
 

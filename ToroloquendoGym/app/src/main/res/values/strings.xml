@@ -9,6 +9,7 @@
     <string name="log_in"><u>Sartu</u></string>
     <string name="log_inButton">Sartu</string>
     <string name="log_inmayus">SARTU</string>
+    <string name="egindaButton">Eginda</string>
     <string name="log_sub">_____________________</string>
     <string name="Username">Erabiltzaile izena</string>
     <string name="Name">Izena</string>
@@ -18,11 +19,14 @@
     <string name="BirthDate">Jaiotze data</string>
     <string name="RegisterDont">Ez duzu konturik? </string>
     <string name="Register">Erregistratu</string>
-    <string name="SingUp"><u>Izena eman</u></string>
+    <string name="SingUp"><u>Erregistratu</u></string>
     <string name="TorolocoImage">Toroloco Irudia</string>
     <string name="RememberMe">Gogoratu ni</string>
     <string name="Acept">Onartu</string>
-    <string name="Historial">Historia</string>
+    <string name="dialog_category_hasiberria">Hasiberria</string>
+    <string name="dialog_category_tarteko">Tarteko</string>
+    <string name="dialog_category_aurreratua">Aurreratua</string>
+    <string name="Historial">Historial</string>
     <string name="WorkOut">Workout</string>
     <string name="Admin">Admin</string>
     <string name="Trainer">Entrenatzailea</string>

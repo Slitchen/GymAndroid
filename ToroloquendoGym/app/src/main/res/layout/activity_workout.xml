@@ -51,6 +51,13 @@
                 app:tint="@color/black" />
         </LinearLayout>
 
+        <Spinner
+            android:id="@+id/spLevel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:spinnerMode="dropdown"
+            />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvHistorial"
             android:layout_width="match_parent"

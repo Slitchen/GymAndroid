@@ -12,12 +12,13 @@ enum class Usertype  {
 @Parcelize
 data class User(
     val id: String,
-    val name: String,
-    val lastName: String,
-    val userName: String,
+    val izena: String,
+    val abizena: String,
+    val erabiltzailea: String,
     val email: String,
-    val password: String,
-    val birthDate: Date?,
+    val pasahitza: String,
+    val jaioteData: Date?,
     val userType: Usertype,
+    val erabiltzaileMaila: Int,
     val workouts: MutableList<Workout>?
 ) : Parcelable

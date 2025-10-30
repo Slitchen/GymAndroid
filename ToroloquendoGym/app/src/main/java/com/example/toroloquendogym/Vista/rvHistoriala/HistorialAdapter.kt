@@ -23,4 +23,11 @@ class HistorialAdapter(
     }
 
     override fun getItemCount(): Int = historial.size
+
+    fun updateData(newList: List<Workout>) {
+        historial.clear()
+        historial.addAll(newList)
+        notifyDataSetChanged()
+    }
+
 }

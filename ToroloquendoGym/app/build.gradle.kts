@@ -50,6 +50,11 @@ android {
 
 dependencies {
 
+    //guardar el usuario y contraseña en lo de recordar (checkBox)
+
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
     //para guardar en sistema los ajustes de los switch
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 

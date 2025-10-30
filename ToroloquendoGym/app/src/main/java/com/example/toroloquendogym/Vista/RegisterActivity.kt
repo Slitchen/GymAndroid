@@ -80,7 +80,7 @@ class RegisterActivity : AppCompatActivity() {
                             userType = Usertype.trainer
                         }
 
-                        val userBerria = User("null", izena, abizena, user, email, pasahitza, jaiotEguna, userType, null)
+                        val userBerria = User("null", izena, abizena, user, email, pasahitza, jaiotEguna, userType,0, null)
                         val kontroladorea = Kontroladorea(users = mutableListOf(userBerria))
 
                         Log.i("Usertype", userBerria.toString())

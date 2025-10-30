@@ -6,24 +6,76 @@ import android.util.Log
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.lifecycleScope
-import com.example.toroloquendogym.Modelo.Dao.GeneralDao
 import com.example.toroloquendogym.Modelo.Dao.UserDao
-import com.example.toroloquendogym.Modelo.Dao.WorkoutDao
 import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton
-import com.example.toroloquendogym.Modelo.Pojos.User
 import com.example.toroloquendogym.R
 import com.example.toroloquendogym.databinding.ActivityMainBinding
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStore
+import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton.auth
+
+val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
+
+        //para que cargue el dark mode
+        //savedInstanceState contiene información de la Activity si está siendo recreada (por ejemplo, tras un cambio de configuración como el modo oscuro).
+
+
+        lifecycleScope.launch {
+            val isDarkMode =
+                settingsDataStore.data.map { it[booleanPreferencesKey("darkMode")] ?: false }
+                    .first()
+
+            if (isDarkMode) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            }
+        }
+
+        lifecycleScope.launch {
+            val remember = settingsDataStore.data
+                .map { it[booleanPreferencesKey("rememberUser")] ?: false }
+                .first()
+
+            val currentUser = FirebaseSingleton.auth.currentUser
+            if (remember && currentUser != null) {
+                // Primero intentamos por email
+                var users = UserDao().findWhere(currentUser.email ?: "", "email")
+
+                if (users.isNotEmpty()) {
+                    val intent = Intent(this@MainActivity, WorkoutActivity::class.java)
+                    intent.putExtra("UserLogged", users[0])
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Log.e("MainActivity", "Usuario no encontrado en Firestore")
+                }
+            }
+        }
+
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -52,28 +104,72 @@ class MainActivity : AppCompatActivity() {
             if (email.isNotEmpty() && password.isNotEmpty()) {
                 auth.signInWithEmailAndPassword(email, password)
                     .addOnSuccessListener {
-                        //pasar por parametro el usertype del usuario!!
+                        val currentUser = auth.currentUser
                         lifecycleScope.launch {
                             val intent = Intent(this@MainActivity, WorkoutActivity::class.java)
-                            val users = UserDao().findWhere(email, "email")
-                            Log.i("UserLogged", users.toString())
+                            val users = UserDao().findWhere(currentUser?.email ?: "", "email")
                             intent.putExtra("UserLogged", users[0])
                             startActivity(intent)
+                            finish()
                         }
-
-                    }
-                    .addOnFailureListener {
+                    }.addOnFailureListener {
                         binding.tvErrorLogin.text = getString(R.string.LogInFailure)
                         binding.tvErrorLogin.visibility = View.VISIBLE
-                        binding.btnLogIn.setBackgroundColor(ContextCompat.getColor(this,android.R.color.holo_red_light))
+                        binding.btnLogIn.setBackgroundColor(
+                            ContextCompat.getColor(
+                                this, android.R.color.holo_red_light
+                            )
+                        )
                         binding.etPassword.setText("")
                     }
-            }else{
+            } else {
                 binding.tvErrorLogin.text = getString(R.string.introduceNombre)
                 binding.tvErrorLogin.visibility = View.VISIBLE
-                binding.btnLogIn.setBackgroundColor(ContextCompat.getColor(this,android.R.color.holo_red_light))
+                binding.btnLogIn.setBackgroundColor(
+                    ContextCompat.getColor(
+                        this, android.R.color.holo_red_light
+                    )
+                )
                 binding.etPassword.setText("")
+            }
+        }
+
+        binding.cbGogoratu.setOnCheckedChangeListener { _, isChecked ->
+            lifecycleScope.launch(Dispatchers.IO) {
+                settingsDataStore.edit { prefs ->
+                    prefs[booleanPreferencesKey("rememberUser")] = isChecked
+                }
             }
         }
     }
 }
+/*
+    // Guarda email, password y si el checkbox está marcado
+    private suspend fun saveLoginData(email: String, password: String, remember: Boolean) {
+        userDataStore.edit { prefs ->
+            prefs[stringPreferencesKey("email")] = email
+            prefs[stringPreferencesKey("password")] = password
+            prefs[booleanPreferencesKey("remember")] = remember
+        }
+    }
+
+    /*
+    Flow es un stream de datos asíncrono de Kotlin.
+    Cada vez que los datos en DataStore cambian, emite un nuevo valor.
+    Triple<String?, String?, Boolean> significa que devuelve tres valores juntos:
+    String? → el email guardado (puede ser null).
+    String? → la contraseña guardada (puede ser null).
+    Boolean → si el usuario quiere que se recuerde su sesión (remember).
+     */
+
+    // Obtiene los valores guardados
+    private fun getLoginData(): Flow<Triple<String?, String?, Boolean>> {
+        return userDataStore.data.map { prefs ->
+            Triple(
+                prefs[stringPreferencesKey("email")],
+                prefs[stringPreferencesKey("password")],
+                prefs[booleanPreferencesKey("remember")] ?: false
+            )
+        }
+    }
+    */

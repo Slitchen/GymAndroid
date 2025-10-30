@@ -24,50 +24,32 @@ class WorkoutDao {
             for (workoutDoc in workoutSnapshot.documents) {
                 listaWorkouts.add(GeneralDao().parseWorkout(workoutDoc.id, workoutDoc))
             }
-        } catch (e: Exception) {
+        } catch (e: Exception)  {
             e.printStackTrace()
         }
 
         return listaWorkouts
     }
 
-    // Devuelve los usuarios filtrando por email
-    suspend fun findWhere(filtro: String, campo: String): List<User> {
-        val listaUsers = mutableListOf<User>()
-
-        try {
-            val userSnapshot = db.collection("users").whereEqualTo(campo, filtro).get().await()
-
-            for (userDoc in userSnapshot.documents) {
-                listaUsers.add(GeneralDao().parseUser(userDoc.id, userDoc))
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-
-        return listaUsers
-    }
-
-    //Metodo para registrar el usuario en la bd
-    public fun registerUser(userBerria: User) {
+    //Metodo para registrar el workout en la bd
+    public fun registerWorkout(workoutBerria: Workout) {
         // Creamos una copia del artista sin la lista de canciones para guardar solo los datos básicos
-        val userParaGuardar = hashMapOf(
-            "name" to userBerria.name,
-            "lastname" to userBerria.lastName,
-            "username" to userBerria.userName,
-            "email" to userBerria.email,
-            "password" to userBerria.password,
-            "birthDate" to userBerria.birthDate,
-            "userType" to userBerria.userType,
+        val workoutParaGuardar = hashMapOf(
+            "izena" to workoutBerria.izena,
+            "level" to workoutBerria.level,
+            "data" to workoutBerria.data,
+            "egindako_ariketaren_portzentaia" to workoutBerria.egindako_ariketaren_portzentai,
+            "denbora_totala" to workoutBerria.denbora_tot,
+            "denbora_aurreikusita" to workoutBerria.denbora_aurrekusita,
         )
 
-        db.collection("users")
-            .add(userParaGuardar)
-            .addOnSuccessListener { usersDocRef ->
-                Log.i("UserInsertBD", "users $usersDocRef insertado")
+        db.collection("workouts")
+            .add(workoutParaGuardar)
+            .addOnSuccessListener { workoutDocRef ->
+                Log.i("workoutInsertBD", "workout $workoutDocRef insertado")
             }
             .addOnFailureListener { e ->
-                Log.i("UserInsertBD", "Error: $e")
+                Log.i("workoutInsertBD", "Error: $e")
             }
     }
 

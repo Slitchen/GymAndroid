@@ -7,6 +7,13 @@
     app:cardCornerRadius="12dp"
     app:cardElevation="4dp">
 
+    <ImageView
+        android:id="@+id/ivImgBack"
+        android:layout_width="wrap_content"
+        android:layout_height="496dp"
+        android:contentDescription="@string/TorolocoImage"
+        android:src="@drawable/logo"/>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -54,7 +61,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:padding="16dp"
-            app:cardBackgroundColor="@color/BlancoTransparente"
+            app:cardBackgroundColor="@color/transparente"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -74,13 +81,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:backgroundTint="@color/transparente">
 
                     <TextView
 
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nombre: Work Out"
+                        android:text="@string/WorkOut"
                         android:textColor="@color/black" />
 
                     <com.google.android.material.divider.MaterialDivider
@@ -92,7 +100,7 @@
 
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nivel: Medio"
+                        android:text= "Level"
                         android:textColor="@color/black" />
 
                     <com.google.android.material.divider.MaterialDivider
@@ -104,7 +112,7 @@
 
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tiempo total: 30 min"
+                        android:text="Denbora totala "
                         android:textColor="@color/black" />
 
                     <com.google.android.material.divider.MaterialDivider
@@ -115,7 +123,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tiempo previsto: 25 min"
+                        android:text="Aurrekusitako denbora"
                         android:textColor="@color/black" />
 
                     <com.google.android.material.divider.MaterialDivider
@@ -127,7 +135,7 @@
 
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Fecha: 12/06/2021"
+                        android:text="Data"
                         android:textColor="@color/black" />
                 </LinearLayout>
 
@@ -138,7 +146,8 @@
                     android:layout_marginEnd="10dp"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:backgroundTint="@color/transparente">
 
                     <TextView
                         android:id="@+id/tvNombre"

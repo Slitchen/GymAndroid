@@ -1,6 +1,7 @@
 package com.example.toroloquendogym.Vista
 
-import android.content.Context
+
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
@@ -8,12 +9,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import com.example.toroloquendogym.Modelo.Pojos.SettingsValues
 import com.example.toroloquendogym.Modelo.Pojos.User
 import com.example.toroloquendogym.R
@@ -21,20 +18,19 @@ import com.example.toroloquendogym.databinding.ActivitySettingsBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : AppCompatActivity()  {
 
     private lateinit var binding: ActivitySettingsBinding
     private var user: User? = null
     private var firstTime: Boolean = true
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,6 +60,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+
         @Suppress("DEPRECATION")
         user = intent.getParcelableExtra("UserLogged")
 
@@ -71,10 +68,10 @@ class SettingsActivity : AppCompatActivity() {
             Log.i("UsuarioRecibido", user.toString())
         }
 
-        val userIzena = user?.name.toString()
-        val userAbizena = user?.lastName.toString()
+        val userIzena = user?.izena.toString()
+        val userAbizena = user?.abizena.toString()
         val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
-        val jaioteData = user?.birthDate?.let { dateFormat.format(it) } ?: ""
+        val jaioteData = user?.jaioteData?.let { dateFormat.format(it) } ?: ""
         val email = user?.email.toString()
         val usertype = user?.userType.toString()
 
@@ -82,7 +79,13 @@ class SettingsActivity : AppCompatActivity() {
 
     }
 
-    private fun initListeners(userIzena: String, userAbizena: String, jaioteData: String, email: String, usertype: String) {
+    private fun initListeners(
+        userIzena: String,
+        userAbizena: String,
+        jaioteData: String,
+        email: String,
+        usertype: String
+    ) {
 
         binding.tvIzena.text = userIzena
         binding.tvAbizena.text = userAbizena
@@ -91,9 +94,9 @@ class SettingsActivity : AppCompatActivity() {
         binding.tvUserType.text = usertype
 
         binding.switchDarkMode.setOnCheckedChangeListener { buttonView, isChecked ->
-            if(isChecked){
+            if (isChecked) {
                 enableDarkMode()
-            }else{
+            } else {
                 disableDarkMode()
             }
             CoroutineScope(Dispatchers.IO).launch {
@@ -101,33 +104,34 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-
-
+        binding.btnEginda.setOnClickListener {
+            val intent = Intent(this, WorkoutActivity::class.java)
+            startActivity(intent)
+        }
     }
 
-    private suspend fun saveSwitcher(name: String, value: Boolean){
-        dataStore.edit {
+    private suspend fun saveSwitcher(name: String, value: Boolean) {
+        settingsDataStore.edit {
             it[booleanPreferencesKey(name)] = value
         }
     }
 
     private fun getSettings(): Flow<SettingsValues> {
-        return dataStore.data.map{
+        return settingsDataStore.data.map {
             SettingsValues(
                 it[booleanPreferencesKey("darkMode")] ?: false
             )
         }
     }
 
-    private fun enableDarkMode(){
+    private fun enableDarkMode() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         delegate.applyDayNight()
     }
 
-    private fun disableDarkMode(){
+    private fun disableDarkMode() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         delegate.applyDayNight()
     }
-
 
 }

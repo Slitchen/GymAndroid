@@ -7,8 +7,8 @@
     <color name="white">#FF000000</color>
     <color name="Naranja">#EDA532</color>
     <color name="Verde">#13AD2E</color>
-    <color name="BlancoTransparente">#000000</color>
-    <color name="BlancoTransparenteBorderRadius">#99000000</color>
+    <color name="BlancoTransparente">#F2000000</color>
+    <color name="BlancoTransparenteBorderRadius">#44000000</color>
     <color name="grisOscuro">#595959</color>
 </resources>
 
