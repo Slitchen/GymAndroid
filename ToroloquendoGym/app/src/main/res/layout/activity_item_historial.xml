@@ -42,7 +42,7 @@
                 android:id="@+id/ivWorkoutImage"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="centerCrop" />
+                android:scaleType="fitCenter" />
 
             <ImageView
                 android:id="@+id/ivPlayButton"
@@ -50,10 +50,9 @@
                 android:layout_height="50dp"
                 android:layout_gravity="center"
                 android:layout_margin="8dp"
-                android:background="@android:color/white"
                 android:padding="8dp"
                 android:scaleType="centerInside"
-                android:src="@android:drawable/ic_media_play" />
+                android:src="@drawable/logo_video" />
         </FrameLayout>
 
         <com.google.android.material.card.MaterialCardView
@@ -100,7 +99,7 @@
 
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text= "Level"
+                        android:text= "@string/MailaNormala"
                         android:textColor="@color/black" />
 
                     <com.google.android.material.divider.MaterialDivider
@@ -112,7 +111,7 @@
 
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Denbora totala "
+                        android:text="@string/DenboraTotala"
                         android:textColor="@color/black" />
 
                     <com.google.android.material.divider.MaterialDivider
@@ -123,7 +122,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Aurrekusitako denbora"
+                        android:text="@string/AurreikusitakoDenbora"
                         android:textColor="@color/black" />
 
                     <com.google.android.material.divider.MaterialDivider
@@ -135,7 +134,7 @@
 
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Data"
+                        android:text="@string/data"
                         android:textColor="@color/black" />
                 </LinearLayout>
 

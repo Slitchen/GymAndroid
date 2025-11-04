@@ -56,7 +56,7 @@ class UserDao {
             "abizena" to userBerria.abizena,
             "erabiltzailea" to userBerria.erabiltzailea,
             "email" to userBerria.email,
-            "password" to userBerria.pasahitza,
+            "pasahitza" to userBerria.pasahitza,
             "jaioteData" to userBerria.jaioteData,
             "erabiltzaileMaila" to userBerria.erabiltzaileMaila,
             "userType" to userBerria.userType,

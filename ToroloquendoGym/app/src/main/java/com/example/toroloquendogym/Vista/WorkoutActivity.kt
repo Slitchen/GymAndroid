@@ -38,7 +38,7 @@ import com.example.toroloquendogym.dataStore
 import kotlinx.coroutines.launch
 
 //poner esto cuando la base de datos esté guardando los usuario (val userType: Usertype)
-class WorkoutActivity() : AppCompatActivity() {
+class WorkoutActivity() : BaseActivity()  {
 
     private lateinit var binding: ActivityWorkoutBinding
 
@@ -88,6 +88,8 @@ class WorkoutActivity() : AppCompatActivity() {
             }
         }
 
+        binding.tvMaila.text = getString(R.string.Maila) + " " +  user?.erabiltzaileMaila.toString()
+
         val mailakWorkout: List<String> = listOf("-") + (user?.workouts?.map { it.level.name }?.distinct() ?: emptyList())
 
         val spinnerAdapter = ArrayAdapter(
@@ -95,8 +97,6 @@ class WorkoutActivity() : AppCompatActivity() {
         )
         spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spLevel.adapter = spinnerAdapter
-
-
 
         binding.btnLogOut.setOnClickListener {
             showConfirmationDialog()
@@ -158,6 +158,8 @@ class WorkoutActivity() : AppCompatActivity() {
                 val denboraAurrekusita: Double =
                     binding2.etDenboraAurrekusita.text.toString().toDouble()
                 val level: Level
+                val urlArgazkia = binding2.etUrlArgazkia.text.toString()
+                val urlBideo = binding2.etUrlBideo.text.toString()
                 val selectedId = binding2.rgLevel.checkedRadioButtonId
                 val selectedRadioButton: RadioButton = binding2.rgLevel.findViewById(selectedId)
                 val idHistorial: Int = when (selectedRadioButton.text) {
@@ -175,7 +177,7 @@ class WorkoutActivity() : AppCompatActivity() {
                 }
 
                 val workoutBerria =
-                    Workout("null", izena, level, denboraTotala, denboraAurrekusita, data, 0, null)
+                    Workout("null", izena, level, denboraTotala, denboraAurrekusita, urlArgazkia, urlBideo, data, 0, null)
 
                 WorkoutDao().registerWorkout(workoutBerria)
             }

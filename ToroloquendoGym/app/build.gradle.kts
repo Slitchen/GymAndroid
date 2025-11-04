@@ -50,6 +50,10 @@ android {
 
 dependencies {
 
+    //implementation de picasso para las fotos por url
+
+    implementation("com.squareup.picasso:picasso:2.71828")
+
     //guardar el usuario y contraseña en lo de recordar (checkBox)
 
     implementation("androidx.datastore:datastore-preferences:1.1.1")

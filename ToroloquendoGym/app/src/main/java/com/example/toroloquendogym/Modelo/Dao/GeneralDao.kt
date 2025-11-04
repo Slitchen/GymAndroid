@@ -38,6 +38,8 @@ class GeneralDao {
             val level: Level =
                 runCatching { Level.valueOf(levelString.lowercase()) }.getOrElse { Level.hasiberria }
             val denbora_tot = workoutDoc.getDouble("denbora_totala") ?: 0.0
+            val urlArgazkia = workoutDoc.getString("urlArgazkia") ?: ""
+            val urlBideo = workoutDoc.getString("urlBideo") ?: ""
             val denbora_aurrekusita = workoutDoc.getDouble("denbora_aurreikusita") ?: 0.0
             val timestamp = workoutDoc.get("data") as? Timestamp
             val data = timestamp?.toDate() ?: Date()
@@ -78,6 +80,8 @@ class GeneralDao {
                 level,
                 denbora_tot,
                 denbora_aurrekusita,
+                urlArgazkia,
+                urlBideo,
                 data,
                 egindako_ariketaren_portzentai,
                 workList.toMutableList()
@@ -105,6 +109,8 @@ class GeneralDao {
         val level: Level =
             runCatching { Level.valueOf(levelString.lowercase()) }.getOrElse { Level.hasiberria }
         val denbora_tot = workoutDoc.getDouble("denbora_totala") ?: 0.0
+        val urlArgazkia = workoutDoc.getString("urlArgazkia") ?: ""
+        val urlBideo = workoutDoc.getString("urlBideo") ?: ""
         val denbora_aurrekusita = workoutDoc.getDouble("denbora_aurreikusita") ?: 0.0
         val timestamp = workoutDoc.get("data") as? Timestamp
         val data = timestamp?.toDate() ?: Date()
@@ -142,6 +148,8 @@ class GeneralDao {
             level,
             denbora_tot,
             denbora_aurrekusita,
+            urlArgazkia,
+            urlBideo,
             data,
             egindako_ariketaren_portzentai,
             workList.toMutableList()

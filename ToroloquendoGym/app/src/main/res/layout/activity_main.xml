@@ -76,7 +76,8 @@
                 android:textColor="@color/black"
                 android:textColorHint="@color/black"
                 android:textSize="20sp"
-                android:background="@drawable/borderradius"/>
+                android:background="@drawable/borderradius"
+                android:inputType="textPassword"/>
 
             <TextView
                 android:gravity="center"
@@ -88,6 +89,15 @@
                 android:textStyle="bold"
                 android:visibility="gone"
                 android:textSize="14sp"/>
+
+            <CheckBox
+                android:id="@+id/cbIkusiPasahitza"
+                android:layout_width="139dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:buttonTint="@color/white"
+                android:text="@string/IkusiPasahitza"
+                android:textColor="@color/white"/>
 
             <CheckBox
                 android:id="@+id/cbGogoratu"

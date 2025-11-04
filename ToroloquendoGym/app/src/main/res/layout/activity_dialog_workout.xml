@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/white"
-        android:hint="Izena"
+        android:hint="@string/Name"
         android:textColor="@color/white"
         android:textColorHint="@color/white" />
 
@@ -50,7 +50,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/white"
-        android:hint="Data"
+        android:hint="@string/data"
+        android:textColor="@color/white"
+        android:textColorHint="@color/white" />
+
+    <EditText
+        android:id="@+id/etUrlArgazkia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/white"
+        android:hint="@string/urlArgazkia"
+        android:textColor="@color/white"
+        android:textColorHint="@color/white" />
+
+    <EditText
+        android:id="@+id/etUrlBideo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/white"
+        android:hint="@string/urlBideo"
         android:textColor="@color/white"
         android:textColorHint="@color/white" />
 
@@ -59,7 +77,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/white"
-        android:hint="Denbora totala"
+        android:hint="@string/DenboraTotala"
         android:textColor="@color/white"
         android:textColorHint="@color/white" />
 
@@ -68,7 +86,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/white"
-        android:hint="Denbora Aurrekusita"
+        android:hint="@string/AurreikusitakoDenbora"
         android:textColor="@color/white"
         android:textColorHint="@color/white" />
 

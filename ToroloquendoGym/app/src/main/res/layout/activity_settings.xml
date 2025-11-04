@@ -153,11 +153,10 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <Spinner
-                android:id="@+id/spHizkuntza"
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchHizkuntza"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-            </Spinner>
+                android:layout_height="wrap_content" />
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

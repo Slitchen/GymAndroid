@@ -29,25 +29,23 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton.auth
+import android.text.InputType
+
 
 val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
-        super.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState) // attachBaseContext ya aplica el idioma
 
-        //para que cargue el dark mode
-        //savedInstanceState contiene información de la Activity si está siendo recreada (por ejemplo, tras un cambio de configuración como el modo oscuro).
-
-
+        // Aplicar dark mode
         lifecycleScope.launch {
-            val isDarkMode =
-                settingsDataStore.data.map { it[booleanPreferencesKey("darkMode")] ?: false }
-                    .first()
-
+            val isDarkMode = settingsDataStore.data
+                .map { it[booleanPreferencesKey("darkMode")] ?: false }
+                .first()
             if (isDarkMode) {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
             } else {
@@ -55,6 +53,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Auto-login si "rememberUser" está activo
         lifecycleScope.launch {
             val remember = settingsDataStore.data
                 .map { it[booleanPreferencesKey("rememberUser")] ?: false }
@@ -62,32 +61,28 @@ class MainActivity : AppCompatActivity() {
 
             val currentUser = FirebaseSingleton.auth.currentUser
             if (remember && currentUser != null) {
-                // Primero intentamos por email
-                var users = UserDao().findWhere(currentUser.email ?: "", "email")
-
+                val users = UserDao().findWhere(currentUser.email ?: "", "email")
                 if (users.isNotEmpty()) {
                     val intent = Intent(this@MainActivity, WorkoutActivity::class.java)
                     intent.putExtra("UserLogged", users[0])
                     startActivity(intent)
                     finish()
-                } else {
-                    Log.e("MainActivity", "Usuario no encontrado en Firestore")
                 }
             }
+
+            enableEdgeToEdge()
+            binding = ActivityMainBinding.inflate(layoutInflater)
+            setContentView(binding.root)
+
+            // Insets para barra de estado y navegación
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+                val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+                insets
+            }
+
+            initListeners()
         }
-
-        enableEdgeToEdge()
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        // Insets para la barra de estado y navegación
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
-
-        initListeners()
     }
 
     private fun initListeners() {
@@ -139,6 +134,16 @@ class MainActivity : AppCompatActivity() {
                 settingsDataStore.edit { prefs ->
                     prefs[booleanPreferencesKey("rememberUser")] = isChecked
                 }
+            }
+        }
+
+        binding.cbIkusiPasahitza.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                binding.etPassword.inputType =
+                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            } else {
+                binding.etPassword.inputType =
+                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             }
         }
     }

@@ -38,6 +38,8 @@ class WorkoutDao {
             "izena" to workoutBerria.izena,
             "level" to workoutBerria.level,
             "data" to workoutBerria.data,
+            "urlArgazkia" to workoutBerria.urlArgazkia,
+            "urlBideo" to workoutBerria.urlBideo,
             "egindako_ariketaren_portzentaia" to workoutBerria.egindako_ariketaren_portzentai,
             "denbora_totala" to workoutBerria.denbora_tot,
             "denbora_aurreikusita" to workoutBerria.denbora_aurrekusita,

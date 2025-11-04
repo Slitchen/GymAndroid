@@ -17,6 +17,8 @@ data class Workout(
     val level: Level,
     val denbora_tot: Double,
     val denbora_aurrekusita: Double,
+    val urlArgazkia: String,
+    val urlBideo: String,
     val data: Date?,
     val egindako_ariketaren_portzentai: Int,
     val ariketak: MutableList<Work>?
