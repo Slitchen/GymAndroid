@@ -148,33 +148,3 @@ class MainActivity : BaseActivity() {
         }
     }
 }
-/*
-    // Guarda email, password y si el checkbox está marcado
-    private suspend fun saveLoginData(email: String, password: String, remember: Boolean) {
-        userDataStore.edit { prefs ->
-            prefs[stringPreferencesKey("email")] = email
-            prefs[stringPreferencesKey("password")] = password
-            prefs[booleanPreferencesKey("remember")] = remember
-        }
-    }
-
-    /*
-    Flow es un stream de datos asíncrono de Kotlin.
-    Cada vez que los datos en DataStore cambian, emite un nuevo valor.
-    Triple<String?, String?, Boolean> significa que devuelve tres valores juntos:
-    String? → el email guardado (puede ser null).
-    String? → la contraseña guardada (puede ser null).
-    Boolean → si el usuario quiere que se recuerde su sesión (remember).
-     */
-
-    // Obtiene los valores guardados
-    private fun getLoginData(): Flow<Triple<String?, String?, Boolean>> {
-        return userDataStore.data.map { prefs ->
-            Triple(
-                prefs[stringPreferencesKey("email")],
-                prefs[stringPreferencesKey("password")],
-                prefs[booleanPreferencesKey("remember")] ?: false
-            )
-        }
-    }
-    */

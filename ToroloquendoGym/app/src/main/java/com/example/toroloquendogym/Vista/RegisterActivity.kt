@@ -66,6 +66,7 @@ class RegisterActivity : AppCompatActivity() {
                             null
                         }
 
+                        var erabiltzaileMaila = 0;
                         var userType: Usertype
                         val selectedId = binding.rgUserType.checkedRadioButtonId
                         val selectedRadioButton: RadioButton = binding.rgUserType.findViewById(selectedId)
@@ -79,8 +80,11 @@ class RegisterActivity : AppCompatActivity() {
                         }else{
                             userType = Usertype.trainer
                         }
+                        if(idCategoria == 2){
+                            erabiltzaileMaila = 2;
+                        }
 
-                        val userBerria = User("null", izena, abizena, user, email, pasahitza, jaiotEguna, userType,0, null)
+                        val userBerria = User("null", izena, abizena, user, email, pasahitza, jaiotEguna, userType, erabiltzaileMaila, null)
                         val kontroladorea = Kontroladorea(users = mutableListOf(userBerria))
 
                         Log.i("Usertype", userBerria.toString())

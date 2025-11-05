@@ -10,19 +10,14 @@ import android.widget.ArrayAdapter
 import android.widget.RadioButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.toroloquendogym.Modelo.Dao.UserDao
 import com.example.toroloquendogym.Modelo.Dao.WorkoutDao
 import com.example.toroloquendogym.Modelo.Pojos.FirebaseSingleton.auth
-import com.example.toroloquendogym.Modelo.Pojos.Kontroladorea
 import com.example.toroloquendogym.Modelo.Pojos.Level
 import com.example.toroloquendogym.Modelo.Pojos.User
 import com.example.toroloquendogym.Modelo.Pojos.Usertype
@@ -34,11 +29,10 @@ import com.example.toroloquendogym.databinding.ActivityWorkoutBinding
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.example.toroloquendogym.dataStore
 import kotlinx.coroutines.launch
 
 //poner esto cuando la base de datos esté guardando los usuario (val userType: Usertype)
-class WorkoutActivity() : BaseActivity()  {
+class WorkoutActivity() : BaseActivity() {
 
     private lateinit var binding: ActivityWorkoutBinding
 
@@ -58,7 +52,8 @@ class WorkoutActivity() : BaseActivity()  {
             insets
         }
 
-        @Suppress("DEPRECATION") user = intent.getParcelableExtra("UserLogged")
+        @Suppress("DEPRECATION")
+        user = intent.getParcelableExtra("UserLogged")
 
         user?.let {
             Log.i("UsuarioRecibido", user.toString())
@@ -88,9 +83,10 @@ class WorkoutActivity() : BaseActivity()  {
             }
         }
 
-        binding.tvMaila.text = getString(R.string.Maila) + " " +  user?.erabiltzaileMaila.toString()
+        binding.tvMaila.text = getString(R.string.Maila) + " " + user?.erabiltzaileMaila.toString()
 
-        val mailakWorkout: List<String> = listOf("-") + (user?.workouts?.map { it.level.name }?.distinct() ?: emptyList())
+        val mailakWorkout: List<String> =
+            listOf("-") + (user?.workouts?.map { it.level.name }?.distinct() ?: emptyList())
 
         val spinnerAdapter = ArrayAdapter(
             this, android.R.layout.simple_spinner_item, mailakWorkout
@@ -111,7 +107,12 @@ class WorkoutActivity() : BaseActivity()  {
 
         //
         binding.spLevel.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+            override fun onItemSelected(
+                parent: AdapterView<*>,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
                 val selectedLevel = parent.getItemAtPosition(position) as String
                 filterRecyclerView(user, selectedLevel)
             }
@@ -120,6 +121,8 @@ class WorkoutActivity() : BaseActivity()  {
         }
 
     }
+
+    //############# Historial Rv filtro metodoa #############
 
     private fun filterRecyclerView(user: User?, level: String) {
         val filteredList = if (level == "-") {
@@ -130,6 +133,8 @@ class WorkoutActivity() : BaseActivity()  {
 
         historialAdapter.updateData(filteredList)
     }
+
+    //############# Workout sorrera DialogScreen #############
 
     private fun WorkoutActivity.showDialogScreen() {
         val binding2 = ActivityDialogWorkoutBinding.inflate(layoutInflater) // inflar binding
@@ -145,14 +150,16 @@ class WorkoutActivity() : BaseActivity()  {
 
 
                 val dataStr = binding2.etData.text.toString()
-                val formato = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+                val formatua = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
 
                 val data: Date? = try {
-                    formato.parse(dataStr)
+                    formatua.parse(dataStr)
                 } catch (e: Exception) {
                     e.printStackTrace()
                     null
                 }
+
+                //Aldagaiak betetzea
 
                 val denboraTotala: Double = binding2.etDenboraTotala.text.toString().toDouble()
                 val denboraAurrekusita: Double =
@@ -177,7 +184,18 @@ class WorkoutActivity() : BaseActivity()  {
                 }
 
                 val workoutBerria =
-                    Workout("null", izena, level, denboraTotala, denboraAurrekusita, urlArgazkia, urlBideo, data, 0, null)
+                    Workout(
+                        "null",
+                        izena,
+                        level,
+                        denboraTotala,
+                        denboraAurrekusita,
+                        urlArgazkia,
+                        urlBideo,
+                        data,
+                        0,
+                        null
+                    )
 
                 WorkoutDao().registerWorkout(workoutBerria)
             }
@@ -185,13 +203,15 @@ class WorkoutActivity() : BaseActivity()  {
         }
     }
 
+    //############# Log out botoia #############
+
     private fun showConfirmationDialog() {
         val builder = AlertDialog.Builder(this)
-        builder.setTitle("Confirmación")
-        builder.setMessage("¿Estás seguro de hacer esto?")
+        builder.setTitle("Baieztapena")
+        builder.setMessage("¿Ziur zaude?")
 
         // Botón "Sí"
-        builder.setPositiveButton("Sí") { dialog, _ ->
+        builder.setPositiveButton("Bai") { dialog, _ ->
             dialog.dismiss()  // primero cerrar el diálogo
 
             lifecycleScope.launch {
@@ -207,7 +227,7 @@ class WorkoutActivity() : BaseActivity()  {
         }
 
         // Botón "No"
-        builder.setNegativeButton("No") { dialog, _ ->
+        builder.setNegativeButton("Ez") { dialog, _ ->
             dialog.dismiss()
         }
 

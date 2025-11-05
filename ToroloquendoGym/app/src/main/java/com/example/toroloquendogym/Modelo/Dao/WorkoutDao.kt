@@ -54,7 +54,5 @@ class WorkoutDao {
                 Log.i("workoutInsertBD", "Error: $e")
             }
     }
-
-
 }
 
