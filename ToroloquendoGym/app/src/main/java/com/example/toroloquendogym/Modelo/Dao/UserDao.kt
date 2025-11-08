@@ -12,7 +12,7 @@ class UserDao {
     var db = FirebaseSingleton.db
 
     // Devuelve todos los usuarios
-        suspend fun findAll(): List<User> {
+    suspend fun findAll(): List<User> {
         val listaUsers = mutableListOf<User>()
 
         try {

@@ -142,13 +142,19 @@ class SettingsActivity : BaseActivity() {
             config.setLocale(newLocale)
             config.setLayoutDirection(newLocale)
             resources.updateConfiguration(config, resources.displayMetrics)
-            recreate()
+            restartActivity()
         }
     }
 
     private fun enableDarkMode() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         delegate.applyDayNight()
+    }
+
+    private fun restartActivity() {
+        val intent = intent
+        finish()
+        startActivity(intent)
     }
 
     private fun disableDarkMode() {

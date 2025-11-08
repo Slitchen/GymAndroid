@@ -86,6 +86,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun initListeners() {
+
         binding.tvSingUp.setOnClickListener {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)
